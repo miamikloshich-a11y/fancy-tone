@@ -1,0 +1,60 @@
+body.home-page{min-height:100dvh;background:#f5f5f5;color:#221b35;position:relative;isolation:isolate}
+.home-page::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("home-halftone.png") center center / cover no-repeat;mask-image:radial-gradient(ellipse at 50% 49%,transparent 0%,transparent 25%,rgba(0,0,0,.12) 39%,rgba(0,0,0,.65) 59%,#000 79%);-webkit-mask-image:radial-gradient(ellipse at 50% 49%,transparent 0%,transparent 25%,rgba(0,0,0,.12) 39%,rgba(0,0,0,.65) 59%,#000 79%)}
+.home-page .site-header{position:relative;z-index:1;background:#fff;border-bottom:1px solid #e2e2e2}.home-page .site-header .brand{color:#221b35;text-shadow:0 1px 10px #f5f5f5}.home-page .site-header nav{background:#f5f5f5dd}
+.landing{min-height:calc(100dvh - 72px);display:grid;place-items:center;padding:24px;position:relative;z-index:1}.landing-copy{text-align:center;width:min(100%,1500px);padding:24px 0 9vh}.landing h1{margin:0;font-size:clamp(42px,12.8vw,190px);white-space:nowrap;line-height:.9;font-weight:900;letter-spacing:-.075em;color:#251b39}.landing p{font-size:clamp(16px,1.65vw,25px);line-height:1.45;font-weight:550;max-width:48ch;margin:24px auto 0;color:#40334f}
+@media(max-width:760px){.landing{min-height:calc(100dvh - 60px);padding:18px}.landing-copy{padding-bottom:6vh}.landing h1{font-size:clamp(46px,12vw,90px)}.home-page::before{mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 24%,rgba(0,0,0,.25) 43%,#000 78%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 24%,rgba(0,0,0,.25) 43%,#000 78%)}}
+
+.landing-cta{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:12px 19px;border-radius:14px;background:#000;color:#fff;text-decoration:none;font-weight:750;box-shadow:0 4px 0 #333}.landing-cta:hover{background:#242424}.landing-cta:focus-visible{outline:3px solid #7246cf;outline-offset:4px}.landing-cta span{font-size:18px}
+
+.dot-hover{position:fixed;inset:0;z-index:0;pointer-events:none;mask-image:radial-gradient(ellipse at 50% 49%,transparent 0%,transparent 25%,rgba(0,0,0,.12) 39%,rgba(0,0,0,.65) 59%,#000 79%);-webkit-mask-image:radial-gradient(ellipse at 50% 49%,transparent 0%,transparent 25%,rgba(0,0,0,.12) 39%,rgba(0,0,0,.65) 59%,#000 79%)}
+@media(max-width:760px){.dot-hover{mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 24%,rgba(0,0,0,.25) 43%,#000 78%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 0%,transparent 24%,rgba(0,0,0,.25) 43%,#000 78%)}}
+/* The image and enlarged dots share one opacity mask. */
+.home-page.dots-ready::before{background:none}
+
+/* Stagger the background and copy on each visit, including history navigation. */
+.home-enter::before,.home-enter .dot-hover{animation:home-background-in 1.25s ease both}
+.home-enter .landing h1{animation:home-copy-in .85s cubic-bezier(.22,1,.36,1) .18s both}
+.home-enter .landing p{animation:home-copy-in .8s cubic-bezier(.22,1,.36,1) .38s both}
+.home-enter .landing-cta{animation:home-copy-in .75s cubic-bezier(.22,1,.36,1) .56s both}
+@keyframes home-background-in{from{opacity:0}to{opacity:1}}
+@keyframes home-copy-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .home-enter::before,.home-enter .dot-hover,.home-enter .landing h1,.home-enter .landing p,.home-enter .landing-cta{animation:none}
+}
+
+.home-page .landing h1,.home-page .landing p,.home-page .site-header .brand,.home-page .site-header nav a{color:#000}
+
+.landing{min-height:clamp(420px,72dvh,900px)}
+.work-example{position:relative;z-index:1;background:#fff;padding:clamp(28px,5vw,72px) clamp(18px,4vw,64px)}
+.example-inner{max-width:1200px;margin:0 auto}
+.work-example h2{margin:0 0 20px;color:#000;font-size:clamp(22px,3vw,38px);letter-spacing:-.05em}
+.work-example img{display:block;width:100%;height:auto;border-radius:12px}
+.work-example img[hidden]{display:none}
+@media(max-width:760px){.landing{min-height:65dvh}}
+
+.example-inner .work-example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.work-example .work-example-grid img{width:100%;min-width:0}
+@media(max-width:600px){.example-inner .work-example-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+
+/* Keep the artwork and its transparent center in the document flow's coordinates. */
+.home-page::before{position:absolute;inset:0 0 auto;height:100dvh}
+.dot-hover{position:absolute;inset:0 auto auto 0}
+.landing{min-height:calc(100dvh - 72px)}
+.work-example{margin-top:0}
+@media(max-width:760px){
+  .landing{min-height:calc(100dvh - 60px)}
+  .work-example{margin-top:0}
+}
+
+.example-inner{max-width:900px}
+.work-example h2{font-size:clamp(16px,1.6vw,22px);margin-bottom:14px;letter-spacing:-.035em}
+.work-example .work-example-grid img{aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+
+.home-footer{position:relative;z-index:1;background:#000;color:#fff;min-height:42px;display:flex;align-items:center;justify-content:center;padding:10px 18px;font-size:12px;font-weight:500}
+
+.home-page .landing h1{
+  font-weight:400;
+  letter-spacing:-.06em;
+  font-size:clamp(42px,11.8vw,180px);
+}
+@media(max-width:760px){.home-page .landing h1{font-size:clamp(38px,11.8vw,90px)}}

@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><head><link rel="preload" href="BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin><script src="site-session.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fancy Tone — студия фотоэффектов</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="home.css"></head><body class="site-page home-page home-enter"><header class="top site-header"><a class="brand" href="index.html">Fancy Tone</a><nav aria-label="Навигация"><a href="index.html" aria-current="page">Главная</a><a href="tool.html">Инструмент</a><a href="about.html">Об авторе</a></nav></header>
+<canvas id="dotHover" class="dot-hover" aria-hidden="true"></canvas><main class="landing"><div class="landing-copy"><h1>Fancy Tone</h1><p>Инструмент для обработки изображений и создания ярких визуальных эффектов с помощью настроек халфтона, зерна и цветовой палитры.</p><a class="landing-cta" href="tool.html">Перейти к инструменту <span aria-hidden="true">↗</span></a></div></main>
+<section class="work-example" aria-labelledby="example-title">
+  <div class="example-inner">
+    <h2 id="example-title">Примеры работ</h2>
+    <div class="work-example-grid">
+      <img src="example-1.png" alt="Пример обработки fancy tone 1" loading="lazy">
+      <img src="example-2.png" alt="Пример обработки fancy tone 2" loading="lazy">
+      <img src="example-3.png" alt="Пример обработки fancy tone 3" loading="lazy">
+    </div>
+  </div>
+</section>
+<footer class="home-footer"><span>Инструмент создан с помощью ИИ</span></footer>
+<script src="home-dots.js"></script><script src="home-hover.js"></script><script>
+window.addEventListener('pageshow', function (event) {
+  if (!event.persisted) return;
+  const page = document.body;
+  page.classList.remove('home-enter');
+  void page.offsetWidth;
+  page.classList.add('home-enter');
+});
+</script></body></html>
