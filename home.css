@@ -58,3 +58,28 @@ body.home-page{min-height:100dvh;background:#f5f5f5;color:#221b35;position:relat
   font-size:clamp(42px,11.8vw,180px);
 }
 @media(max-width:760px){.home-page .landing h1{font-size:clamp(38px,11.8vw,90px)}}
+
+/* Phone layout: swipe through the work examples. */
+@media(max-width:600px){
+  .work-example{padding:28px 0}
+  .example-inner{max-width:none}
+  .work-example h2{margin:0 16px 14px}
+  .example-inner .work-example-grid{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:0 16px 10px;
+    scroll-padding-inline:16px;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-inline:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .work-example .work-example-grid img{
+    flex:0 0 76vw;
+    width:76vw;
+    min-width:0;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    scroll-snap-align:start;
+  }
+}
